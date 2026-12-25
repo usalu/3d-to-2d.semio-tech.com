@@ -1,0 +1,29 @@
+{
+ "schema": "semio.web.packed-files/v1",
+ "files": [
+  {
+   "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm",
+   "bytes": 97565400,
+   "sha256": "1767a638c71c62aae4df05f36d8ee912889affdb4473f779dbafdba58585d0ba",
+   "encoding": "gzip",
+   "encodedBytes": 22626533,
+   "parts": [
+    {
+     "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm.gz.000",
+     "bytes": 8388608,
+     "sha256": "833da8269df6a357d64137e5cfea543a63fb62149f7ebed33fc04c515071a79d"
+    },
+    {
+     "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm.gz.001",
+     "bytes": 8388608,
+     "sha256": "559d6266d8a80507eed5012aaad2374b13ad7c2c8ac37fb94f73bcbc3c5f7430"
+    },
+    {
+     "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm.gz.002",
+     "bytes": 5849317,
+     "sha256": "806168f44d4d6bf8ff37d10f70dbc9eda03ca5d35ef636a3f65ee17557a7c2ca"
+    }
+   ]
+  }
+ ]
+}

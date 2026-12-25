@@ -1,0 +1,13 @@
+{
+  "schema": "semio.plugin.component-receipt/v1",
+  "pluginId": "shooting",
+  "packageId": "semio:shooting",
+  "profile": "release",
+  "target": "wasm32-wasip2",
+  "wasmSha256": "1a90a8aba72e866f50cb5c9f094f3b353ddf7cd70dbc6d380f8ff755f3a7e88f",
+  "wasmBytes": 143472992,
+  "semanticDescriptorSha256": "6ed97f76305b3ccb2adc275f69a1ebf20a74c3174bf91330e28cd0e39b6517c8",
+  "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
+  "sourceTreeDigest": "aff5eb4371aad82d25a865f11598244659145dcfd0133d5d00fd71f3fcc53223",
+  "provenanceSha256": "2286609aea948afa1145196ed129cd5e6d77a7eb63e404407a04539975e1be2d"
+}
