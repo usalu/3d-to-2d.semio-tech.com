@@ -4,10 +4,10 @@
   "packageId": "semio:shooting",
   "profile": "release",
   "target": "wasm32-wasip2",
-  "wasmSha256": "1a90a8aba72e866f50cb5c9f094f3b353ddf7cd70dbc6d380f8ff755f3a7e88f",
-  "wasmBytes": 143472992,
-  "semanticDescriptorSha256": "6ed97f76305b3ccb2adc275f69a1ebf20a74c3174bf91330e28cd0e39b6517c8",
+  "wasmSha256": "cd882dc4c11c9c91b644683c53b247b823dbc3775bdc58f39427d2cb728749da",
+  "wasmBytes": 145143693,
+  "semanticDescriptorSha256": "7f89f2fe1e82cdd2ea8065ef04d43748ec7a2e2beb7d7dd0c35503027b682083",
   "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
-  "sourceTreeDigest": "aff5eb4371aad82d25a865f11598244659145dcfd0133d5d00fd71f3fcc53223",
-  "provenanceSha256": "2286609aea948afa1145196ed129cd5e6d77a7eb63e404407a04539975e1be2d"
+  "sourceTreeDigest": "792595cc907a5effcb804e29d87fd37bad557199572587462195c398c46ec6df",
+  "provenanceSha256": "0964393ba4bf25c498154350d69a45bf0e2492fc48f89f25575dea547e6c28c2"
 }

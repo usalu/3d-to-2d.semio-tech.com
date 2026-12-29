@@ -10,14 +10,51 @@
     <style>html{color-scheme:light dark}html,body,#root{height:var(--ui-available-height,100dvh);margin:0}body{background-color:#f7f3e3;color:#001117}html.dark body{background-color:#001117;color:#f7f3e3}html:not([data-semio-styled]) body{visibility:hidden}</style>
     <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
     <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
-    <script type="module" crossorigin src="/assets/entry-EG5wvkvP.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/chunk--b8GrhpH.js">
-    <link rel="modulepreload" crossorigin href="/assets/chunk-D0kg8bfl.js">
-    <link rel="modulepreload" crossorigin href="/assets/chunk-ByftsyG7.js">
-    <link rel="stylesheet" crossorigin href="/assets/asset-DaUOBEwM.css">
+    <script type="module" crossorigin src="/assets/entry-DnphXh64.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/chunk-D5ri7lcO.js">
+    <link rel="stylesheet" crossorigin href="/assets/asset-PUSxEEQh.css">
   </head>
   <body>
-    <script>(function bootProgressRuntime(config, scope, speak, totals, lacking) {
+    <script>(function replaceRefusedStorage(scope) {
+  try {
+    scope.localStorage.length;
+    scope.indexedDB?.open("semio-storage-probe");
+    return !1;
+  } catch {
+    const memory = () => {
+      const held = new Map;
+      return {
+        get length() {
+          return held.size;
+        },
+        key: (index) => [...held.keys()][index] ?? null,
+        getItem: (name) => held.get(String(name)) ?? null,
+        setItem: (name, value) => void held.set(String(name), String(value)),
+        removeItem: (name) => void held.delete(String(name)),
+        clear: () => held.clear()
+      };
+    };
+    for (const name of ["localStorage", "sessionStorage"])
+      Object.defineProperty(scope, name, { configurable: !0, value: memory() });
+    Object.defineProperty(scope, "indexedDB", { configurable: !0, value: void 0 });
+    const taken = new Map, request = (name, options, task) => {
+      const run = typeof options === "function" ? options : task, before = taken.get(name);
+      if (before && options?.ifAvailable)
+        return Promise.resolve().then(() => run(null));
+      const done = Promise.resolve(before).then(() => run({ name, mode: options?.mode ?? "exclusive" })), settled = done.then(() => {
+        return;
+      }, () => {
+        return;
+      });
+      taken.set(name, settled);
+      settled.then(() => taken.get(name) === settled && taken.delete(name));
+      return done;
+    };
+    if (scope.navigator)
+      Object.defineProperty(scope.navigator, "locks", { configurable: !0, value: { request, query: async () => ({ held: [], pending: [] }) } });
+    return !0;
+  }
+})(window);(function bootProgressRuntime(config, scope, speak, totals, lacking) {
   const page = scope.document;
   let stored = null;
   try {
@@ -37,6 +74,8 @@
     overlay.lang = languages[0];
   const card = element("div", "width:min(28rem,90vw);padding:16px;border:1px solid;border-radius:8px;background:Canvas;color:CanvasText", overlay), heading = element("p", "margin:0 0 8px", card), missing = lacking(config.requirements, scope);
   if (missing.length > 0) {
+    page.documentElement.setAttribute("data-semio-browser-support", "none");
+    overlay.setAttribute("data-semio", "unsupported-browser");
     overlay.setAttribute("role", "alert");
     heading.textContent = text("unsupported", { missing: (language) => missing.map((name) => config.languages[language].requirements[name]).join(", ") });
     return;
@@ -61,12 +100,12 @@
     render();
   };
   render();
-  const resources = new scope.PerformanceObserver((list) => {
+  const resources = typeof scope.PerformanceObserver === "function" ? new scope.PerformanceObserver((list) => {
     for (const entry of list.getEntries())
       if (entry.initiatorType !== "fetch")
         count(entry.name, null);
-  });
-  resources.observe({ type: "resource", buffered: !0 });
+  }) : void 0;
+  resources?.observe({ type: "resource", buffered: !0 });
   const port = typeof scope.BroadcastChannel === "function" ? new scope.BroadcastChannel(config.channel) : null, fail = () => {
     overlay.setAttribute("role", "alert");
     overlay.style.cssText = full;
@@ -77,8 +116,9 @@
     reload.textContent = text("reload");
     reload.onclick = () => scope.location.reload();
     stop();
-  }, failedScript = (event) => {
-    if (event.target?.tagName === "SCRIPT")
+  }, failedAsset = (event) => {
+    const target = event.target;
+    if (target?.tagName === "SCRIPT" || target?.tagName === "LINK" && target.relList.contains("stylesheet"))
       fail();
   };
   if (port)
@@ -88,7 +128,7 @@
       else
         count(event.data.url, event.data.loaded);
     };
-  scope.addEventListener("error", failedScript, !0);
+  scope.addEventListener("error", failedAsset, !0);
   const watch = new scope.MutationObserver(() => {
     if (page.querySelector(config.ready)) {
       stop();
@@ -99,11 +139,11 @@
   watch.observe(page.documentElement, { subtree: !0, childList: !0 });
   function stop() {
     watch.disconnect();
-    resources.disconnect();
+    resources?.disconnect();
     port?.close();
-    scope.removeEventListener("error", failedScript, !0);
+    scope.removeEventListener("error", failedAsset, !0);
   }
-})({files:[["assets/chunk--b8GrhpH.js",8901],["assets/chunk-B876VmdI.js",9193],["assets/chunk-ByftsyG7.js",5772],["assets/chunk-D0kg8bfl.js",83738],["assets/chunk-DWncerrY.js",7133941],["assets/chunk-f1mpIVna.js",44201],["assets/entry-EG5wvkvP.js",113494]],requirements:["webassembly","jspi","workers","decompression","webgl2","secure-context"],ready:"#root [data-ui-node-id]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title}. Missing: {missing}. Use a current version of Chrome or Edge.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Reload","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen. Es fehlt: {missing}. Verwenden Sie eine aktuelle Version von Chrome oder Edge.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Neu laden","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
+})({files:[["assets/chunk-CG_z25AU.js",8092712],["assets/chunk-D5ri7lcO.js",116504],["assets/entry-DnphXh64.js",124153]],requirements:["webassembly","jspi","workers","decompression","webgl2","secure-context"],ready:"#root [data-ui-node-id], #root [data-semio-window-fault], #root [data-plugin-recovery], #root [data-shell-route-not-found], #root [data-semio-bootstrap-status][role=alert]",channel:"semio.boot-progress",languages:{"en":{"loading":"Loading {title}","amount":"{loaded} of {total} MB","unsupported":"This browser cannot run {title} because it lacks {missing}. Try Chrome 137, Edge 137, Firefox 153, Safari 27, or a later version.","failed":"Loading {title} failed. Check the connection and reload.","reload":"Reload","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"a secure connection (HTTPS)"}},"de":{"loading":"{title} wird geladen","amount":"{loaded} von {total} MB","unsupported":"Dieser Browser kann {title} nicht ausführen, da {missing} fehlt. Verwenden Sie Chrome 137, Edge 137, Firefox 153, Safari 27 oder eine neuere Version.","failed":"{title} konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie neu.","reload":"Neu laden","requirements":{"webassembly":"WebAssembly","jspi":"WebAssembly JavaScript Promise Integration (JSPI)","workers":"Web Workers","decompression":"DecompressionStream","webgl2":"WebGL 2","secure-context":"eine sichere Verbindung (HTTPS)"}}}},window,function bootLanguages(preferred, offered) {
   for (const tag of preferred) {
     const language = String(tag).toLowerCase().split("-")[0];
     if (offered.indexOf(language) >= 0)

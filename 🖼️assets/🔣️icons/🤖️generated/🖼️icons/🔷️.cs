@@ -10,6 +10,7 @@ public static class Icons
     public const string Anchor = "anchor";
     public const string Animate = "animate";
     public const string AppWindow = "app-window";
+    public const string Arc = "arc";
     public const string Architect = "architect";
     public const string ArchitectGraph = "architect-graph";
     public const string Archive = "archive";
@@ -276,6 +277,7 @@ public static class Icons
     public const string Smile = "smile";
     public const string Sofa = "sofa";
     public const string Sparkles = "sparkles";
+    public const string Spiral = "spiral";
     public const string Spline = "spline";
     public const string Split = "split";
     public const string Square = "square";
@@ -285,6 +287,7 @@ public static class Icons
     public const string SquareArrowUpRight = "square-arrow-up-right";
     public const string SquareDashed = "square-dashed";
     public const string SquareDashedMousePointer = "square-dashed-mouse-pointer";
+    public const string Star = "star";
     public const string StickyNote = "sticky-note";
     public const string Sun = "sun";
     public const string Table = "table";
@@ -431,6 +434,22 @@ public static class Icons
   <path d=\"M10 4v4\" />
   <path d=\"M2 8h20\" />
   <path d=\"M6 4v4\" />
+</svg>",
+            ["arc"] = @"<svg
+ 
+  xmlns=\"http://www.w3.org/2000/svg\"
+ 
+ 
+  viewBox=\"0 0 24 24\"
+  fill=\"none\"
+  stroke=\"currentColor\"
+  stroke-width=\"2\"
+  stroke-linecap=\"round\"
+  stroke-linejoin=\"round\"
+>
+  <path d=\"M3 17a9 9 0 0 1 18 0\" />
+  <circle cx=\"3\" cy=\"19\" r=\"2\" />
+  <circle cx=\"21\" cy=\"19\" r=\"2\" />
 </svg>",
             ["architect"] = @"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">
   <path d=\"M4 18h16\" />
@@ -4053,6 +4072,20 @@ public static class Icons
   <path d=\"M22 4h-4\" />
   <circle cx=\"4\" cy=\"20\" r=\"2\" />
 </svg>",
+            ["spiral"] = @"<svg
+ 
+  xmlns=\"http://www.w3.org/2000/svg\"
+ 
+ 
+  viewBox=\"0 0 24 24\"
+  fill=\"none\"
+  stroke=\"currentColor\"
+  stroke-width=\"2\"
+  stroke-linecap=\"round\"
+  stroke-linejoin=\"round\"
+>
+  <path d=\"M12 12a1.5 1.5 0 0 1 3 0a3 3 0 0 1-6 0a4.5 4.5 0 0 1 9 0a6 6 0 0 1-12 0a7.5 7.5 0 0 1 15 0\" />
+</svg>",
             ["spline"] = @"<svg
  
   xmlns=\"http://www.w3.org/2000/svg\"
@@ -4203,6 +4236,20 @@ public static class Icons
   <path d=\"M3 15v4a2 2 0 0 0 2 2h1\" />
   <path d=\"M10 21h1\" />
   <path d=\"m12 12 9 3-4 2-2 4z\" />
+</svg>",
+            ["star"] = @"<svg
+ 
+  xmlns=\"http://www.w3.org/2000/svg\"
+ 
+ 
+  viewBox=\"0 0 24 24\"
+  fill=\"none\"
+  stroke=\"currentColor\"
+  stroke-width=\"2\"
+  stroke-linecap=\"round\"
+  stroke-linejoin=\"round\"
+>
+  <path d=\"M12 2.5 14.9 8.6 21.5 9.4 16.6 14 17.9 20.6 12 17.3 6.1 20.6 7.4 14 2.5 9.4 9.1 8.6Z\" />
 </svg>",
             ["sticky-note"] = @"<svg
   xmlns=\"http://www.w3.org/2000/svg\"
