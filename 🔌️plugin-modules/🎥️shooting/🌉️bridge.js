@@ -883,7 +883,7 @@ const {admitActorCodecRequestV1,admitActorCodecAnswerV1,actorCodecAnswer:codecAn
   }
   return { admitActorCodecRequestV1, admitActorCodecAnswerV1, actorCodecAnswer };
 })();
-const HOST_CHANNEL = 28;
+const HOST_CHANNEL = 29;
 const admitGuestChannelVersion = function admitGuestChannelVersion(guest, host) {
   if (guest === host)
     return null;

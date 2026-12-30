@@ -3,25 +3,25 @@
  "files": [
   {
    "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm",
-   "bytes": 98592331,
-   "sha256": "770d4456412b602ec6d7641156c96da85e8314ec2f3577afbcafe94ceaf1cdfa",
+   "bytes": 99341477,
+   "sha256": "826cf9f5ca744bf6164ac88f5f6826efad189d5682fe3d2ae27fd697e6dea23b",
    "encoding": "gzip",
-   "encodedBytes": 22913334,
+   "encodedBytes": 23165207,
    "parts": [
     {
      "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm.gz.000",
      "bytes": 8388608,
-     "sha256": "6a238e2956118ce07fa2f7d68e209002caca30283d41b5e9b509f068a1dd4889"
+     "sha256": "1027083b3c3404b5174c88160ef2afee3f8c927cded1049d7ff53467e2a9bf35"
     },
     {
      "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm.gz.001",
      "bytes": 8388608,
-     "sha256": "73e4a3e2b64578220dcdd3924dc2edb87eba26a9a62b9af6c954fe6cc0a0121f"
+     "sha256": "0286fcc9adda4f3561919ab77f52d0aa49171a477d1f3dadae809d9fab22c431"
     },
     {
      "path": "🔌️plugin-modules/🎥️shooting/semio_hub_shooting_component.core.wasm.gz.002",
-     "bytes": 6136118,
-     "sha256": "3bdd6640691c0757aa67991d8aa4d926bf7b631c4c5e7f322b6ef9c50f4cc88a"
+     "bytes": 6387991,
+     "sha256": "7f7b903d57ab1ddf74fb45cf2a3d7ab26c3147758043e54b3ff377479bbfa167"
     }
    ]
   }

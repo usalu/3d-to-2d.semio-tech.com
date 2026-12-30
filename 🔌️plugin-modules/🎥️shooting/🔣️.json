@@ -166,7 +166,7 @@
   "descriptorVersion": 1,
   "execution": "isolated",
   "executionProtocol": {
-    "appChannelVersion": 28
+    "appChannelVersion": 29
   },
   "manifest": {
     "apps": [
@@ -7251,7 +7251,7 @@
           {
             "args": [],
             "category": "transfer",
-            "iconId": "copy",
+            "iconId": "clipboard",
             "id": "copyActiveShot",
             "inPalette": true,
             "keybindings": [],
